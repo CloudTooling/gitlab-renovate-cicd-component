@@ -27,7 +27,7 @@ spec:
     renovate_version:
       type: string
       # renovate: datasource=github-tags depName=renovatebot/renovate
-      default: '44.264.1'
+      default: '45.30.2'
     dry_run:
       type: boolean
       default: true
