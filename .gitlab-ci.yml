@@ -4,7 +4,7 @@ include:
   - component: $CI_SERVER_FQDN/$CI_PROJECT_PATH/runner@$CI_COMMIT_SHA
     inputs:
       # renovate: datasource=github-tags depName=renovatebot/renovate
-      renovate_version: '44.264.1'
+      renovate_version: '45.30.2'
       renovate_image: 'ghcr.io/renovatebot/renovate'
       rules:
         # don't run on tags
