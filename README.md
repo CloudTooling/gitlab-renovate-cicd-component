@@ -167,6 +167,26 @@ Dry Run:
     RENOVATE_AUTODISCOVER_FILTER: '...'
 ```
 
+## Global ignore list
+
+Repositories that must never be updated (e.g. forks of GitLab components
+synced from gitlab.com) can be listed once via `ignore_repositories` in
+`runner` and `runner-autoscale`. Entries are paths or globs and are applied as
+negated `autodiscoverFilter` entries (`!group/repo`):
+
+```yaml
+include:
+  - component: $CI_SERVER_FQDN/components/renovate/runner-template@<VERSION>
+    inputs:
+      ignore_repositories:
+        - my-group/forks/*
+        - my-group/some-synced-component
+```
+
+Note: `RENOVATE_AUTODISCOVER_FILTER` set on a job (e.g. the `Dry Run`
+example above) is kept as the base filter in `runner`; in `runner-autoscale`
+the per-group filter is generated.
+
 ## Migrating the bot user
 
 Renovate's GitLab platform locates its *Dependency Dashboard* by scanning only

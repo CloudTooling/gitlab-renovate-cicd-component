@@ -31,6 +31,10 @@ spec:
     validate:
       type: boolean
       default: true
+    ignore_repositories:
+      type: array
+      default: []
+      description: 'Repository paths/globs never updated by Renovate (global ignore list), e.g. forks synced from gitlab.com.'
     before_script:
       default: []
       description: 'Defines the `before_script` of the job, useful for extra extends like docker login.'
@@ -46,6 +50,7 @@ include:
   - local: 'templates/shared/renovate.yml'
     inputs:
       before_script: $[[ inputs.before_script ]]
+      ignore_repositories: $[[ inputs.ignore_repositories ]]
 
 Dry Run:
   extends: .renovate
