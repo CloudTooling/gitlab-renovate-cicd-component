@@ -29,6 +29,7 @@ setup() {
   export INPUT_before_script='[]'
   export INPUT_child_include='[]'
   export INPUT_child_extends='[]'
+  export INPUT_ignore_repositories='[]'
 }
 
 # Replace `$[[ inputs.<name> ]]` with $INPUT_<name> and run the script like
@@ -158,4 +159,18 @@ expected_include='[{"project":"common/gitlab-ci/helpers","ref":"main","file":".g
   # include/extends values must be valid JSON (and therefore valid YAML)
   value_of include | jq -e . > /dev/null
   value_of extends | jq -e . > /dev/null
+}
+
+@test "ignore_repositories defaults to the plain group filter" {
+  export INPUT_ignore_repositories='[]'
+  generate
+  assert_success
+  [ "$(value_of RENOVATE_AUTODISCOVER_FILTER)" = "'\$GROUP/*'" ]
+}
+
+@test "ignore_repositories are appended as negated filters" {
+  export INPUT_ignore_repositories='["group-a/fork","group-b/*-mirror"]'
+  generate
+  assert_success
+  [ "$(value_of RENOVATE_AUTODISCOVER_FILTER)" = "'[\"\$GROUP/*\",\"!group-a/fork\",\"!group-b/*-mirror\"]'" ]
 }
