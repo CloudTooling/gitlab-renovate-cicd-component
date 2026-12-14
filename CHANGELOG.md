@@ -1,4 +1,19 @@
 
+## [2.3.0](https://gitlab.com/cloudtooling/renovate/compare/v2.2.2...v2.3.0) (2026-12-14)
+
+### Dependency Updates
+
+* **deps:** Update dependency renovatebot/renovate to v44.264.1 ([ab1bcf6](https://gitlab.com/cloudtooling/renovate/commit/ab1bcf663c017f7f21efc0d36128be1caa98ac0c))
+
+
+
+### Features
+
+* **Gitlab:** Allow ignore list ([7290c1f](https://gitlab.com/cloudtooling/renovate/commit/7290c1f111ec30f1fa40028074fc72a5639b5c3a))
+
+
+
+
 ## [2.2.2](https://gitlab.com/cloudtooling/renovate/compare/v2.2.1...v2.2.2) (2026-11-26)
 
 ### Bug Fixes
