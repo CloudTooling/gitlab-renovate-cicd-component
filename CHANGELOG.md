@@ -1,4 +1,13 @@
 
+## [2.4.0](https://gitlab.com/cloudtooling/renovate/compare/v2.3.0...v2.4.0) (2026-12-18)
+
+### Features
+
+* **Config:** Adding support for renovate-validator ([036f9d4](https://gitlab.com/cloudtooling/renovate/commit/036f9d4e738d83807d73e9b89ff10ad7b4ae3dfb))
+
+
+
+
 ## [2.3.0](https://gitlab.com/cloudtooling/renovate/compare/v2.2.2...v2.3.0) (2026-12-14)
 
 ### Dependency Updates
