@@ -26,6 +26,29 @@ spec:
       type: string
       description: 'Space-separated preset/config files to validate.'
       default: 'default.json default.json5 renovate.json renovate.json5'
+    run_unit_tests:
+      type: boolean
+      default: true
+      description: 'Run regex custom manager unit tests with renovate-validator (skipped if no test cases exist).'
+    validator_package:
+      type: string
+      default: '@m13t/renovate-validator'
+    validator_version:
+      type: string
+      # renovate: datasource=npm depName=@m13t/renovate-validator
+      default: '0.3.0'
+    test_config:
+      type: string
+      description: 'Renovate preset/config containing the `customManagers` to test.'
+      default: 'default.json'
+    test_cases:
+      type: string
+      description: 'Fixture file or directory of `*.json` test cases.'
+      default: 'tests/cases'
+    junit_report:
+      type: string
+      description: 'Path of the JUnit XML report written by the unit tests and published as a GitLab test report.'
+      default: 'reports/renovate-validator.xml'
     stage:
       default: test
     before_script:
@@ -53,3 +76,36 @@ Validate Config:
     RENOVATE_CONFIG_FILES: $[[ inputs.renovate_presets ]]
   rules:
     - changes: ['*.json', '*.json5']
+
+Unit-Test Config:
+  stage: $[[ inputs.stage ]]
+  extends: .renovate-config-validate
+  variables:
+    VALIDATOR_PACKAGE: $[[ inputs.validator_package ]]
+    VALIDATOR_VERSION: $[[ inputs.validator_version ]]
+    TEST_CONFIG: $[[ inputs.test_config ]]
+    TEST_CASES: $[[ inputs.test_cases ]]
+    JUNIT_REPORT: $[[ inputs.junit_report ]]
+  script:
+    - |
+      if [ ! -e "$TEST_CASES" ] || [ ! -f "$TEST_CONFIG" ]; then
+        echo "No test cases ($TEST_CASES) or config ($TEST_CONFIG) found, skipping."
+        exit 0
+      fi
+    - mkdir -p "$(dirname "$JUNIT_REPORT")"
+    # the Renovate image ships node but no npm/npx; the validator has no dependencies, so fetch the tarball directly
+    - |
+      VALIDATOR_DIR=$(mktemp -d)
+      curl -fsSL "${NPM_REGISTRY:-https://registry.npmjs.org}/$VALIDATOR_PACKAGE/-/${VALIDATOR_PACKAGE##*/}-$VALIDATOR_VERSION.tgz" | tar -xz -C "$VALIDATOR_DIR"
+    - node "$VALIDATOR_DIR/package/bin/renovate-validator.mjs" test --validate --config "$TEST_CONFIG" --cases "$TEST_CASES" --junit "$JUNIT_REPORT"
+  artifacts:
+    when: always
+    expire_in: 1w
+    paths:
+      - $[[ inputs.junit_report ]]
+    reports:
+      junit: $[[ inputs.junit_report ]]
+  rules:
+    - if: '"$[[ inputs.run_unit_tests ]]" != "true"'
+      when: never
+    - changes: ['*.json', '*.json5', '$[[ inputs.test_cases ]]/**/*']

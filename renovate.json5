@@ -153,7 +153,7 @@
         '/\\.y[a]?ml\\.tpl$/',
       ],
       matchStrings: [
-        '# renovate: datasource=(?<datasource>.+?) depName=(?<depName>.+?)\\s+(.*?):\\s?(?<currentValue>.+)',
+        '# renovate: datasource=(?<datasource>.+?) depName=(?<depName>.+?)\\s+(.*?):\\s?(?<currentValue>[^\\s\'"]+)',
         '# renovate: datasource=(?<datasource>.+?) depName=(?<depName>.+)\\s+(.*?):\\s("|\')(?<currentValue>.+)("|\')',
       ],
       extractVersionTemplate: '{{#if extractVersion}}{{{extractVersion}}}{{else}}^v?(?<version>.+)${{/if}}',

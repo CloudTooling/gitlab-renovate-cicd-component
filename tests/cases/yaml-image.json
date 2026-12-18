@@ -1,0 +1,12 @@
+{
+  "manager": "image variables in YAML",
+  "matchingFiles": ["values.yaml", "a/b.yml", "x.yaml.tpl"],
+  "nonMatchingFiles": ["values.json"],
+  "cases": [
+    {
+      "name": "ENV style variable in YAML",
+      "content": "# renovate: datasource=docker depName=alpine ENV ALPINE_VERSION=3.19.0\n",
+      "expected": [{ "datasource": "docker", "depName": "alpine", "argName": "ALPINE_VERSION", "currentValue": "3.19.0" }]
+    }
+  ]
+}

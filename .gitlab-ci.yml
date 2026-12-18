@@ -13,10 +13,12 @@ include:
   # test the config-validate component against this project's own renovate.json5
   - component: $CI_SERVER_FQDN/$CI_PROJECT_PATH/config-validate@$CI_COMMIT_SHA
     inputs:
-      renovate_presets:
-        - renovate.json5
-        - templates/config-validate.yml
-        - templates/shared/renovate.yml
+      renovate_presets: 'renovate.json5'
+      test_config: renovate.json5
+      test_cases: tests/cases
+      # needs JSON5 support, see https://github.com/m13tLabs/renovate-validator
+      # renovate: datasource=npm depName=@m13t/renovate-validator
+      validator_version: '0.3.0'
 
 variables:
   RENOVATE_AUTODISCOVER_FILTER: "cloudtooling/**"

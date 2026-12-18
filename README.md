@@ -187,6 +187,40 @@ Note: `RENOVATE_AUTODISCOVER_FILTER` set on a job (e.g. the `Dry Run`
 example above) is kept as the base filter in `runner`; in `runner-autoscale`
 the per-group filter is generated.
 
+## Validating and testing presets
+
+The `config-validate` component validates Renovate presets with
+`renovate-config-validator` and unit-tests regex custom managers against
+fixtures with [renovate-validator](https://github.com/m13tlabs/renovate-validator):
+
+```yaml
+include:
+  - component: $CI_SERVER_FQDN/$CI_PROJECT_PATH/config-validate@<VERSION>
+    inputs:
+      renovate_presets: 'default.json renovate.json5'
+      test_config: default.json
+      test_cases: tests/cases
+```
+
+- `Validate Config` runs when a `*.json` or `*.json5` file changes.
+- `Unit-Test Config` runs `renovate-validator test --validate` against the
+  fixtures in `test_cases` (a file or a directory of `*.json`, see the
+  validator's README for the fixture format). It is skipped when `test_config`
+  or `test_cases` does not exist, and runs on changes to `*.json`, `*.json5` or
+  the fixtures.
+- Results are published as a JUnit report (`junit_report`, default
+  `reports/renovate-validator.xml`) and show up in the pipeline's *Tests* tab.
+- A failing test case or an invalid config fails the job.
+
+| Input | Default | Description |
+|---|---|---|
+| `run_unit_tests` | `true` | set to `false` to disable the unit-test job |
+| `test_config` | `default.json` | preset containing the `customManagers` |
+| `test_cases` | `tests/cases` | fixture file or directory |
+| `junit_report` | `reports/renovate-validator.xml` | JUnit XML output path |
+| `validator_package` | `@m13t/renovate-validator` | npm package to run |
+| `validator_version` | `0.2.0` | package version (kept current by Renovate) |
+
 ## Migrating the bot user
 
 Renovate's GitLab platform locates its *Dependency Dashboard* by scanning only

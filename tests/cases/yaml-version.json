@@ -1,0 +1,17 @@
+{
+  "manager": "version variables in YAML",
+  "matchingFiles": ["templates/config-validate.yml", ".gitlab-ci.yml"],
+  "nonMatchingFiles": ["renovate.json5"],
+  "cases": [
+    {
+      "name": "unquoted value",
+      "content": "# renovate: datasource=github-tags depName=renovatebot/renovate\ndefault: 44.264.1\n",
+      "expected": [{ "datasource": "github-tags", "depName": "renovatebot/renovate", "currentValue": "44.264.1" }]
+    },
+    {
+      "name": "quoted value",
+      "content": "# renovate: datasource=github-tags depName=renovatebot/renovate\ndefault: '44.264.1'\n",
+      "expected": [{ "datasource": "github-tags", "depName": "renovatebot/renovate", "currentValue": "44.264.1" }]
+    }
+  ]
+}

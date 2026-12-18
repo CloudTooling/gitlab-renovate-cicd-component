@@ -1,0 +1,22 @@
+{
+  "manager": "Dockerfiles",
+  "matchingFiles": ["Dockerfile", "app.Dockerfile", "Dockerfile.dev", "sub/Dockerfile"],
+  "nonMatchingFiles": ["docker-compose.yml", "README.md"],
+  "cases": [
+    {
+      "name": "ARG with version",
+      "content": "# renovate: datasource=github-releases depName=helm/helm\nARG HELM_VERSION=3.14.0\n",
+      "expected": [{ "datasource": "github-releases", "depName": "helm/helm", "currentValue": "3.14.0", "argName": "HELM_VERSION" }]
+    },
+    {
+      "name": "ENV with allowedVersions",
+      "content": "# renovate: datasource=docker depName=node allowedVersions=20.x\nENV NODE_VERSION=20.11.0\n",
+      "expected": [{ "datasource": "docker", "depName": "node", "allowedVersions": "20.x", "currentValue": "20.11.0" }]
+    },
+    {
+      "name": "no annotation is ignored",
+      "content": "ARG HELM_VERSION=3.14.0\n",
+      "expected": []
+    }
+  ]
+}
