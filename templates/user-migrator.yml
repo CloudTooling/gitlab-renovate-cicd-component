@@ -8,7 +8,7 @@ spec:
     image:
       type: string
       # renovate: datasource=docker depName=cloudtooling/dev-buildbox
-      default: 'cloudtooling/dev-buildbox:1.11.2'
+      default: 'cloudtooling/dev-buildbox:1.14.1'
       description: 'Image that provides `glab`, `jq` and `bash`.'
     gitlab_url:
       type: string
